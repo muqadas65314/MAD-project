@@ -1,56 +1,95 @@
-# Welcome to your Expo app 👋
+# GulbergFoodiz
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A mobile app to discover restaurants, cafes and food in **Gulberg Greens, Islamabad**.
+Built with **React Native (Expo)** and **TypeScript** as a Mobile Application Development (MAD) project.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **Accounts:** sign up, sign in, change password, logout and permanent account deletion. Passwords are hashed (SHA-256 with a random salt) and kept in secure storage.
+- **Home:** GPS location, sticky search bar, 9 food categories and restaurant cards.
+- **Smart search:** finds dishes first (tolerates spelling mistakes), with separate **Dishes** and **Restaurants** tabs.
+- **Filters:** A to Z, Z to A, price low to high, price high to low, price range and rating.
+- **Categories:** Fast Food, Pizza, Biryani, Desi, Desserts, Chinese, Drinks, Tea & Coffee and Healthy, with sub-type chips.
+- **Dish page:** full photo, price, rating and the restaurant's details.
+- **Restaurant page:** address with map, day-wise opening hours, rating, website / Foodpanda / Instagram link and a call button.
+- **Favourites:** save restaurants and dishes (saved separately for every user).
+- **Maps:** restaurant pins, restaurant search with suggestions and your own location.
+- **Profile:** profile photo from the gallery, edit profile and settings.
+- **Animations:** typing intro, 3D card tilt, parallax header, animated heart, spring buttons, smooth screen transitions.
 
+## Tech Stack
+
+| Area | Technology |
+|---|---|
+| Framework | React Native with Expo |
+| Language | TypeScript |
+| Navigation | Expo Router (Stack and Bottom Tabs) |
+| Animations | React Native Reanimated, Expo Haptics, Expo Linear Gradient, Expo Sensors |
+| Maps and location | react-native-maps, Expo Location |
+| Storage and security | Expo File System, Expo Secure Store |
+| Other | Expo Image Picker, Expo Web Browser |
+
+## Project Structure
+
+```
+src/
+├── app/          Routes (Stack and Tabs)
+├── screens/      All screens
+├── components/   Cards, filter sheet, heart button, header
+├── animations/   Typing, fade, 3D tilt, press and floating effects
+├── database/     Restaurants, menus, users and favourites
+├── context/      Login state and app data
+├── services/     Location services
+└── utils/        Search, filters and helpers
+assets/images/    App images, restaurant photos and dish photos
+scripts/          Helper scripts
+```
+
+## Getting Started
+
+**Requirements:** Node.js (LTS) and the **Expo Go** app on your phone (phone and computer on the same Wi-Fi).
+
+1. Install the packages:
    ```bash
    npm install
    ```
-
-2. Start the app
-
+2. Start the app:
    ```bash
-   npx expo start
+   npx expo start -c
    ```
+3. Scan the QR code with Expo Go.
 
-In the output, you'll find options to open the app in a
+## Managing Data
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+All restaurants, menus, prices, ratings and timings live in one file: `src/database/restaurant-data.ts`.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+A dish is written like this:
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```ts
+d("Chicken Karahi", 1500, "Karahi", "Desi"),
+d("Latte", 699, "Coffee", "Tea & Coffee"),
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+**Dish photos:** put a photo in `assets/images/food/<restaurant folder>/<dish name>.jpeg`, then run:
 
-### Other setup steps
+```bash
+npm run images
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+**Check that all image paths are valid:**
 
-## Learn more
+```bash
+npm run check
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Notes
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- Prices, ratings and timings were collected from Google Maps, restaurant websites and Foodpanda and may change.
+- Data is stored inside the app and on the phone (there is no online server yet).
 
-## Join the community
+## Future Scope
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Online database with live updates
+- Ordering and online payment
+- User reviews and ratings
+- Support for more areas of Islamabad
